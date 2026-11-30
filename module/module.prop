@@ -1,0 +1,6 @@
+id=@MODULE_ID@
+name=K80 Pro/POCO F7 Ultra touch @MODE@ (THP)
+version=1.3-source
+versionCode=4
+author=Project contributors
+description=miro @ROM@ only. Guarded @MODE@ THP control mode. Periodic commands do not prove instantaneous event frequency; disable and reboot to restore.
