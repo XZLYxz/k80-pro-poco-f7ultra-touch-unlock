@@ -1,6 +1,6 @@
 # K80 Pro / POCO F7 Ultra touch unlock
 
-为 `miro` 指定国际版 HyperOS 构建两个互斥的 Magisk 触控模块：**游戏档 240** 和 **游戏增强档 480（THP）**。现包含 **OS4.0.1.0.XOMMIXM**。
+为 `miro` 指定国际版 HyperOS 构建两个互斥的 Magisk 触控模块：**游戏档 240** 和 **游戏增强档 480（THP）**。现包含 **OS4.0.3.0.XOMMIXM**。
 
 实机来自国行 Redmi K80 Pro 刷国际版 ROM；零售 POCO F7 Ultra 未单独验证，不适用于小米平板。需要已解锁 Bootloader 和可用的 Magisk root。本项目不提供 root 或启动镜像。
 
@@ -11,6 +11,7 @@
 - `OS3.0.302.0.WOMMIXM`
 - `OS3.0.303.0.WOMMIXM`
 - `OS4.0.1.0.XOMMIXM`
+- `OS4.0.3.0.XOMMIXM`
 
 [profiles.json](profiles.json) 锁定完整 ROM、FocalTech 驱动、xiaomi_touch 驱动和厂商触控 HAL 的 SHA-256。安装与启动均检查。OTA 后不符会自动停用，其他 OS4 小版本也不能直接套用。
 
@@ -19,9 +20,9 @@
 电脑需要 Python 3，以及支持 AArch64 Linux 汇编目标的 Clang。macOS 可使用已安装的 Apple Clang；不需要 Android SDK/NDK 或第三方 Python 包。
 
 ```sh
-python3 build.py --profile OS4.0.1.0.XOMMIXM --mode 480
+python3 build.py --profile OS4.0.3.0.XOMMIXM --mode 480
 # 若要构建 240 档，单独生成另一个包：
-python3 build.py --profile OS4.0.1.0.XOMMIXM --mode 240
+python3 build.py --profile OS4.0.3.0.XOMMIXM --mode 240
 ```
 
 输出为 `build/K80Pro-Touch-<模式>-<ROM>.zip`，可用 `--output` 改为新路径、`--clang` 指定编译器；已有文件不会覆盖。构建不下载、不连接手机。四个 ARM64 工具从本仓库独立汇编源码生成；拒绝含未解析重定位的目标文件。
@@ -64,7 +65,7 @@ adb reboot
 
 ## 验证与许可证
 
-OS4 连续滑动测得中位间隔 **2.083 ms（约 480.08 Hz）**；OS3 的 240 和 480 档数据、统计限制、离线测试方法见 [validation.md](docs/validation.md)。工具重建结果与本地已实测版本逐字节一致；不公开原始输入事件记录。
+OS4.0.3.0 已验证 480 档启用和重启后恢复，并保留三项组件的完整哈希检查。该版本尚未重新采集触控事件。OS4.0.1.0 连续滑动测得中位间隔 **2.083 ms（约 480.08 Hz）**；OS3 的 240 和 480 档数据、统计限制、离线测试方法见 [validation.md](docs/validation.md)。工具重建结果与本地已实测版本逐字节一致；不公开原始输入事件记录。
 
 ```sh
 python3 -m unittest discover -s tests -v

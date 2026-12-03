@@ -16,5 +16,11 @@
     "focaltech_sha256": "6a8360670af2e88dffc263b96fc053b985456cfba293c99dbddc9c67eb544aad",
     "xiaomi_touch_sha256": "dfe2c4bd078ee765652c894792ab8afaff1c013e4e97faee67a68b7428f688eb",
     "hal_sha256": "927c1da949dfaa403c828b635b63099a8f9277fb71f545bb64122007f6970165"
+  },
+  "OS4.0.3.0.XOMMIXM": {
+    "rom": "OS4.0.3.0.XOMMIXM",
+    "focaltech_sha256": "6a8360670af2e88dffc263b96fc053b985456cfba293c99dbddc9c67eb544aad",
+    "xiaomi_touch_sha256": "dfe2c4bd078ee765652c894792ab8afaff1c013e4e97faee67a68b7428f688eb",
+    "hal_sha256": "927c1da949dfaa403c828b635b63099a8f9277fb71f545bb64122007f6970165"
   }
 }
